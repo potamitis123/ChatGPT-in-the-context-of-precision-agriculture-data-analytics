@@ -208,3 +208,7 @@ pip install -e .[dev]
 pytest
 ruff check .
 ```
+
+## License
+
+The code is under the [MIT license](LICENSE). It does not cover the trap data shown in the demo page and the GIF. The place names from GeoNames keep their own license, see [Maps and 3D charts](#maps-and-3d-charts).
