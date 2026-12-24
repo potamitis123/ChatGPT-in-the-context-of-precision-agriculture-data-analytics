@@ -2,11 +2,13 @@
 
 Code for the paper [ChatGPT in the context of precision agriculture data analytics](https://arxiv.org/abs/2311.06390) by Ilyas Potamitis. ChatGPT was asked 16 questions about hourly readings from a network of insect traps (counts, temperature, humidity and position), and wrote the code that answers them. This repository holds that code as one Python package, plus four questions that were MATLAB scripts (CQ10 to CQ13), five questions that support decisions in the field (CQ14 to CQ18) and a demo page with the answers for the summers of 2023 and 2024.
 
+**[Open the demo page](https://potamitis123.github.io/ChatGPT-in-the-context-of-precision-agriculture-data-analytics/demo/)** in your browser, nothing to install.
+
 The scripts exactly as ChatGPT wrote them are in commit [`bcf4fb8`](https://github.com/potamitis123/ChatGPT-in-the-context-of-precision-agriculture-data-analytics/tree/bcf4fb8).
 
-![A two-minute tour of the demo page: all 25 questions answered for the summer of 2023](demo/demo_2023.gif)
+[![A two-minute tour of the demo page: all 25 questions answered for the summer of 2023](demo/demo_2023.gif)](https://potamitis123.github.io/ChatGPT-in-the-context-of-precision-agriculture-data-analytics/demo/)
 
-*The demo page answers all 25 questions for the summer of 2023. To use it yourself, see [Demo page](#demo-page).*
+*A tour of the demo page with all 25 questions for the summer of 2023. More about it under [Demo page](#demo-page).*
 
 ## Install
 
@@ -80,7 +82,7 @@ All traps report to one account, which logs them in the time of Athens, wherever
 
 ## Demo page
 
-Open `demo/index.html` in a browser, choose a question from the menu and switch between datasets. It is one file and needs neither a server nor the internet, also for the maps.
+[Open it online](https://potamitis123.github.io/ChatGPT-in-the-context-of-precision-agriculture-data-analytics/demo/), or download `demo/index.html` and open it in a browser. Choose a question from the menu and switch between datasets. The page is one file; once downloaded, it needs neither a server nor the internet, also for the maps.
 
 All plots are interactive. Hover over a chart for its values, drag across it to zoom in and double-click to zoom out. Maps move by dragging and zoom by scrolling. CQ11 and CQ12 rotate and CQ13 builds up night by night; the 3D charts need WebGL, which current browsers have. The camera button saves a plot as an image.
 
