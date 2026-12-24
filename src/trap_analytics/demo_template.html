@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insect trap questions</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #191919; --muted: #5c6166; --line: #e1e4e8; --page: #f6f7f9; --card: #ffffff;
+    --accent: #1b64be; --accent-soft: #e6f0fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  header { background: var(--card); border-bottom: 1px solid var(--line); padding: 20px 32px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; }
+  h1 { font-size: 22px; line-height: 1.3; margin: 0; }
+  #about { margin: 8px 0 0; max-width: 100ch; }
+  #about:empty { display: none; }
+  #summary { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  #dataset-notes p { margin: 6px 0 0; font-size: 14px; max-width: 100ch; }
+
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  fieldset input { position: absolute; opacity: 0; }
+  fieldset label { border: 1px solid var(--line); margin-left: -1px; padding: 7px 16px; cursor: pointer; }
+  fieldset label:first-of-type { border-radius: 8px 0 0 8px; }
+  fieldset label:last-of-type { border-radius: 0 8px 8px 0; }
+  fieldset label:hover { background: var(--page); }
+  fieldset input:checked + label { background: var(--accent); border-color: var(--accent); color: #fff; }
+  fieldset input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; max-width: 1360px; margin: 0 auto; padding: 24px 32px 64px; }
+  nav { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; }
+  nav a { display: grid; grid-template-columns: 40px 1fr; gap: 8px; padding: 7px 10px; border-radius: 8px; color: inherit; text-decoration: none; font-size: 15px; line-height: 1.4; }
+  nav a span { color: var(--muted); font-size: 13px; line-height: 21px; }
+  nav a:hover { background: #eaedf1; }
+  nav a[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  nav a[aria-current] span { color: var(--accent); }
+  #picker { display: none; width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+
+  main { min-width: 0; }
+  h2 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
+  #prompt { margin: 0 0 24px; color: var(--muted); max-width: 80ch; }
+  #answer { font-size: 19px; line-height: 1.5; margin: 0; max-width: 70ch; }
+  #notes { margin: 16px 0 0; padding-left: 20px; max-width: 85ch; color: var(--muted); font-size: 15px; }
+  #notes li { margin-top: 6px; }
+  figure { margin: 24px 0 0; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .chart { height: 600px; }
+  .controls { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+  .controls button { font: inherit; min-width: 88px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--accent); cursor: pointer; }
+  .controls button:hover { background: var(--accent-soft); }
+  .controls input { flex: 1; accent-color: var(--accent); }
+  figcaption { font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .about { margin: 4px 0 6px; max-width: 72ch; font-size: 14px; }
+  .hint { margin: 2px 0 12px; color: var(--muted); font-size: 13px; }
+  details { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  summary { padding: 12px 16px; cursor: pointer; font-weight: 600; }
+  .scroll { overflow: auto; max-height: 420px; border-top: 1px solid var(--line); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 6px 8px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  :is(th, td):first-child { padding-left: 16px; }
+  :is(th, td):last-child { padding-right: 16px; }
+  th { position: sticky; top: 0; background: var(--card); color: var(--muted); font-weight: 600; }
+  .number { text-align: right; font-variant-numeric: tabular-nums; }
+  .cut { margin: 0; padding: 8px 16px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 900px) {
+    header { padding: 16px; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 16px 48px; }
+    nav { position: static; max-height: none; }
+    nav div { display: none; }
+    #picker { display: block; }
+    figure { padding: 10px; }
+    .chart { height: 440px; }
+    #answer { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Insect trap questions</h1>
+    <fieldset id="datasets"><legend>Dataset</legend></fieldset>
+  </div>
+  <p id="about"></p>
+  <p id="summary"></p>
+  <div id="dataset-notes"></div>
+</header>
+<div class="layout">
+  <nav aria-label="Questions">
+    <div id="menu"></div>
+    <select id="picker" aria-label="Question"></select>
+  </nav>
+  <main>
+    <h2 id="title"></h2>
+    <p id="prompt"></p>
+    <p id="answer"></p>
+    <ul id="notes"></ul>
+    <div id="evidence"></div>
+  </main>
+</div>
+<script>__PLOTLY__</script>
+<script>
+__INTERACTIVE__
+</script>
+<script type="application/json" id="page-data">__PAGE_DATA__</script>
+<script>
+  const page = JSON.parse(document.getElementById("page-data").textContent);
+  const get = (id) => document.getElementById(id);
+
+  function element(tag, properties = {}, ...children) {
+    const node = Object.assign(document.createElement(tag), properties);
+    node.append(...children);
+    return node;
+  }
+
+  // The address holds the choice, as in #2/Q7, so that a link or the back button restores it.
+  function choice() {
+    const [dataset, question] = location.hash.slice(1).split("/");
+    return {
+      dataset: page.datasets[dataset] ? Number(dataset) : 0,
+      question: page.questions.find((q) => q.id === question) ?? page.questions[0],
+    };
+  }
+  const address = (dataset, id) => `#${dataset}/${id}`;
+
+  function table({ caption, columns, numeric, rows, total }) {
+    const align = (i) => (numeric[i] ? "number" : "");
+    const head = element("tr", {}, ...columns.map((c, i) => element("th", { scope: "col", className: align(i) }, c)));
+    const body = rows.map((row) => element("tr", {}, ...row.map((v, i) => element("td", { className: align(i) }, v))));
+    const scroll = element("div", { className: "scroll", tabIndex: 0 },
+      element("table", {}, element("thead", {}, head), element("tbody", {}, ...body)));
+    const block = element("details", {}, element("summary", {}, caption), scroll);
+    if (total > rows.length) {
+      block.append(element("p", { className: "cut" }, `First ${rows.length} of ${total} rows`));
+    }
+    return block;
+  }
+
+  function show() {
+    const { dataset, question } = choice();
+    const { summary, notes, answers } = page.datasets[dataset];
+    const answer = answers[question.id];
+
+    get("datasets").querySelectorAll("input")[dataset].checked = true;
+    get("summary").textContent = summary;
+    get("dataset-notes").replaceChildren(...notes.map((note) => element("p", {}, note)));
+
+    get("menu").replaceChildren(...page.questions.map((q) => {
+      const link = element("a", { href: address(dataset, q.id) }, element("span", {}, q.id), q.title);
+      if (q === question) link.setAttribute("aria-current", "page");
+      return link;
+    }));
+    get("picker").value = question.id;
+
+    get("title").textContent = question.title;
+    get("prompt").textContent = question.prompt;
+    get("answer").textContent = answer.text;
+    get("notes").replaceChildren(...(answer.notes ?? []).map((note) => element("li", {}, note)));
+    const tables = (answer.tables ?? []).map(table);
+    if (tables.length && !answer.figures.length) tables[0].open = true;
+    get("evidence").querySelectorAll(".chart").forEach((chart) => Plotly.purge(chart));
+    const charts = (answer.figures ?? []).map(({ caption, figure }) => {
+      const chart = element("div", { className: "chart" });
+      const about = figure.layout.meta?.about;
+      const block = element("figure", {}, element("figcaption", {}, caption),
+        ...(about ? [element("p", { className: "about" }, about)] : []),
+        element("p", { className: "hint" }, hintFor(figure)), chart);
+      return { figure, chart, block };
+    });
+    get("evidence").replaceChildren(...charts.map(({ block }) => block), ...tables);
+    // Copies, because Plotly writes into the objects it is given.
+    charts.forEach(({ chart, figure }) => drawFigure(chart, structuredClone(figure)));
+    document.title = `${question.id} ${question.title}, ${page.datasets[dataset].label}`;
+  }
+
+  page.datasets.forEach(({ label }, i) => {
+    const input = element("input", { type: "radio", name: "dataset", id: `dataset-${i}` });
+    input.addEventListener("change", () => { location.hash = address(i, choice().question.id); });
+    get("datasets").append(input, element("label", { htmlFor: input.id }, label));
+  });
+  get("picker").append(...page.questions.map((q) => element("option", { value: q.id }, `${q.id}. ${q.title}`)));
+  get("picker").addEventListener("change", (event) => {
+    location.hash = address(choice().dataset, event.target.value);
+  });
+  get("about").textContent = page.about;
+  addEventListener("hashchange", () => { show(); scrollTo(0, 0); });
+  show();
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+# The datasets on the demo page. Rebuild it with:
+#   trap-analytics demo demo/datasets.toml --data-dir <folder with the CSV files>
+#
+# `seed` fixes the random choice of traps in Q4 and Q5. For 2024 it is 1, because 0 picks a trap
+# that reported for only a few days. `other_season` names the dataset that CQ18 compares with.
+# `exclude` takes the local time of the trap.
+
+about = "All traps catch the cotton bollworm (Helicoverpa armigera). About 90% of them stand in cotton and the rest in other crops; the data does not say which."
+
+[[dataset]]
+label = "2023"
+file = "collective_2023.csv"
+other_season = "2024"
+
+[dataset.params]
+Q4 = { n_traps = 2, seed = 0 }
+Q5 = { seed = 0 }
+
+[[dataset]]
+label = "2024"
+file = "collective_2024.csv"
+other_season = "2023"
+exclude = [
+    { trap = 93, time = 2024-06-01T17:00:00 },
+    { trap = 256, time = 2024-06-01T17:00:00 },
+    { trap = 252, time = 2024-06-01T17:00:00 },
+]
+notes = [
+    "Three readings are left out because they look like device errors: 5,332, 1,640 and 1,032 insects in traps 93, 256 and 252, all at 17:00 on 1 June, with 0 in the hours around them. Choose \"2024 with errors\" to see the answers with them.",
+]
+
+[dataset.params]
+Q4 = { n_traps = 2, seed = 1 }
+Q5 = { seed = 1 }
+
+[dataset.params.CQ4]
+trap = 263
+note = "The question names trap 213, which has no 2024 readings. This uses trap 263, the 2024 trap closest to where 213 stood in 2023 (3.6 km away)."
+
+[dataset.params.CQ5]
+trap_a = 263
+trap_b = 196
+note = "The question names traps 213 and 217, which have no 2024 readings. This uses the 2024 traps closest to where they stood in 2023: 263 (3.6 km away) and 196 (1.8 km away)."
+
+[[dataset]]
+label = "2024 with errors"
+file = "collective_2024.csv"
+other_season = "2023"
+notes = [
+    "This includes three readings that look like device errors: 5,332, 1,640 and 1,032 insects in traps 93, 256 and 252, all at 17:00 on 1 June.",
+]
+
+[dataset.params]
+Q4 = { n_traps = 2, seed = 1 }
+Q5 = { seed = 1 }
+
+[dataset.params.CQ4]
+trap = 263
+note = "The question names trap 213, which has no 2024 readings. This uses trap 263, the 2024 trap closest to where 213 stood in 2023 (3.6 km away)."
+
+[dataset.params.CQ5]
+trap_a = 263
+trap_b = 196
+note = "The question names traps 213 and 217, which have no 2024 readings. This uses the 2024 traps closest to where they stood in 2023: 263 (3.6 km away) and 196 (1.8 km away)."

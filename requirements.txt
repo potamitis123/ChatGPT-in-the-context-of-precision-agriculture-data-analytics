@@ -1,0 +1,20 @@
+# Libraries that the package needs (Python 3.11 or newer).
+# Install with: pip install -r requirements.txt
+geopy>=2.4
+matplotlib>=3.7
+numpy>=1.24
+pandas>=2.1
+plotly>=6.3
+requests>=2.31
+scipy>=1.11
+soundfile>=0.12
+tzdata
+
+# Only for the AI agent (trap-analytics ask); remove the # to install them:
+# langchain-experimental>=0.3
+# langchain-openai>=0.2
+# tabulate
+
+# Only for the tests and code checks:
+# pytest>=8
+# ruff

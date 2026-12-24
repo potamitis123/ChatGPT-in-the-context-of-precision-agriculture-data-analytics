@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trap-analytics"
+version = "1.0.0"
+description = "Insect-trap analytics from the paper 'ChatGPT in the context of precision agriculture data analytics'"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "geopy>=2.4",
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+    "pandas>=2.1",
+    "plotly>=6.3",
+    "requests>=2.31",
+    "scipy>=1.11",
+    "soundfile>=0.12",
+    "tzdata",
+]
+
+[project.optional-dependencies]
+agent = ["langchain-experimental>=0.3", "langchain-openai>=0.2", "tabulate"]
+dev = ["pytest>=8", "ruff"]
+
+[project.scripts]
+trap-analytics = "trap_analytics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+trap_analytics = ["borders.json", "demo_template.html", "interactive.js", "places.csv.gz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B905"]
