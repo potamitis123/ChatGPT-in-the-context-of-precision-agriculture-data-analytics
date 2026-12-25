@@ -174,6 +174,10 @@ trap-analytics files 868822041632066 --from 2023-06-15 --to 2023-11-10 --folder 
 | Vision-based trap | 867280060721156 | `files` (jpg) |
 | Wingbeat recorder | 565374519850399 | `files` (wav) |
 
+[![Photo from inside an insect trap with a numbered box around each of 20 insects](samples/ICUIMG-f_20220610123705_0_marked.jpg)](samples/ICUIMG-f_20220610123705_0_marked.jpg)
+
+*A photo from inside a trap with its 20 insects marked. Number 8, in orange, is mostly hidden behind the centre piece and less certain. Claude, an AI model, counted and marked them; the package has no command for this. The [photo without marks](samples/ICUIMG-f_20220610123705_0.jpg) is in `samples` too.*
+
 ## Ask a language model
 
 ```
